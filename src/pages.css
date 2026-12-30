@@ -962,6 +962,16 @@ textarea.input {
   color: var(--text-grey);
 }
 
+.ctor__guest-link {
+  font-size: 0.82rem;
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+.ctor__guest-link:hover {
+  text-decoration: underline;
+}
+
 .phone__consent {
   margin: 12px 0 0;
   font-size: 0.62rem;
