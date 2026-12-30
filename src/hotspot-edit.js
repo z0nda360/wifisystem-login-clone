@@ -382,16 +382,16 @@
   /* Сброс / отмена / сохранение */
 
   function syncControls() {
-    document.getElementById("c-name").value = DEFAULTS.name;
-    document.getElementById("c-logo-size").value = DEFAULTS.logoSize;
-    document.getElementById("c-corners").value = DEFAULTS.corners;
-    document.getElementById("c-frame-color").value = DEFAULTS.frameColor;
-    document.getElementById("c-in-bg").value = DEFAULTS.inputBg;
-    document.getElementById("c-in-text").value = DEFAULTS.inputText;
-    document.getElementById("c-btn-bg").value = DEFAULTS.btnBg;
-    document.getElementById("c-btn-text").value = DEFAULTS.btnText;
-    document.getElementById("c-text-color").value = DEFAULTS.textColor;
-    document.getElementById("c-frame-toggle").textContent = "🚫";
+    document.getElementById("c-name").value = state.name;
+    document.getElementById("c-logo-size").value = state.logoSize;
+    document.getElementById("c-corners").value = state.corners;
+    document.getElementById("c-frame-color").value = state.frameColor;
+    document.getElementById("c-in-bg").value = state.inputBg;
+    document.getElementById("c-in-text").value = state.inputText;
+    document.getElementById("c-btn-bg").value = state.btnBg;
+    document.getElementById("c-btn-text").value = state.btnText;
+    document.getElementById("c-text-color").value = state.textColor;
+    document.getElementById("c-frame-toggle").textContent = state.frameOn ? "👁" : "🚫";
     document.getElementById("c-bg-hide").textContent = "👁";
     document.getElementById("c-logo-file").value = "";
     document.getElementById("c-bg-file").value = "";
@@ -418,13 +418,34 @@
   document.getElementById("d-cancel").addEventListener("click", resetDesign);
 
   document.getElementById("d-save").addEventListener("click", function () {
-    toast("Дизайн сохранён (демо)");
+    try {
+      localStorage.setItem("ws-design-" + id, JSON.stringify(state));
+      toast("Дизайн сохранён — страница входа гостя обновлена");
+    } catch (e) {
+      toast("Не удалось сохранить: слишком большое изображение");
+    }
   });
 
   document.getElementById("d-unblock").addEventListener("click", function () {
     toast("Демо-режим: хотспот остаётся заблокированным");
   });
 
+  // Подставить id в ссылку на страницу входа гостя
+  document.getElementById("guest-link").href = "hotspot-login.html?id=" + encodeURIComponent(id);
+
+  // Восстановить ранее сохранённый дизайн (если есть)
+  (function loadSaved() {
+    try {
+      var raw = localStorage.getItem("ws-design-" + id);
+      if (!raw) return;
+      var saved = JSON.parse(raw);
+      for (var k in DEFAULTS) {
+        if (saved[k] !== undefined) state[k] = saved[k];
+      }
+    } catch (e) { /* повреждённые данные — оставляем значения по умолчанию */ }
+  })();
+
+  syncControls();
   applyDesign();
 
   // Если пришли по ссылке #speed — подсветить блок скорости
