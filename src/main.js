@@ -105,11 +105,15 @@
         password.value === "demo1234";
       if (isDemo) {
         showAlert("success", "Вход выполнен (демо-режим). Перенаправление…");
+        // Как на оригинале: успешный вход перенаправляет на главную страницу кабинета.
+        setTimeout(function () {
+          window.location.href = "dashboard.html";
+        }, 1200);
       } else {
         showAlert("error", "Неверные Email или пароль");
+        form.reset();
+        document.getElementById("rememberme").checked = true;
       }
-      form.reset();
-      document.getElementById("rememberme").checked = true;
     }, 900);
   });
 })();
