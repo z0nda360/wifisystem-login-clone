@@ -140,29 +140,48 @@
     return lum * a > 140 ? "#12406e" : "#ffffff";
   }
 
-  /* Галерея фонов */
+  /* Галерея фонов: 24 SVG-градиента (data-URI, текст — без бинарных файлов) */
+
+  var BG_THEMES = [
+    ["coffee", "#604228", "#b48c64"], ["latte", "#c8a078", "#f5e6d2"],
+    ["office", "#3c465a", "#8ca0be"], ["city", "#283755", "#7896c8"],
+    ["beach", "#3caac8", "#faf0c8"], ["sunset", "#c8643c", "#fac878"],
+    ["night", "#0f142d", "#3c508c"], ["forest", "#1e5032", "#78b46e"],
+    ["violet", "#5a3c8c", "#b48cdc"], ["rose", "#aa466e", "#f0aabe"],
+    ["steel", "#46505f", "#a0afc3"], ["sand", "#be9e6e", "#f5e6be"],
+    ["ocean", "#145a8c", "#5ab4dc"], ["autumn", "#96501e", "#e6aa50"],
+    ["mint", "#3ca08c", "#b4f0dc"], ["graphite", "#2d3037", "#6e737d"],
+    ["amber", "#c88228", "#fad282"], ["lavender", "#786ebe", "#d2c8f0"],
+    ["coral", "#dc6e5a", "#fabea0"], ["sky", "#5a96dc", "#c8e6fa"],
+    ["terra", "#8c4632", "#dc966e"], ["olive", "#5a6437", "#aab478"],
+    ["arctic", "#8cb4c8", "#ebf5fa"], ["wine", "#6e1e3c", "#c85a78"]
+  ];
+
+  function bgSvg(c1, c2) {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="' + c1 + '"/>' +
+      '<stop offset="1" stop-color="' + c2 + '"/>' +
+      "</linearGradient></defs>" +
+      '<rect width="240" height="160" fill="url(#g)"/></svg>';
+    return "data:image/svg+xml," + encodeURIComponent(svg);
+  }
 
   var gallery = document.getElementById("bg-gallery");
   var bgFileRow = document.getElementById("d-bg-file-row");
 
-  // window.BG_GALLERY — массив data-URI из src/bg-data.js (чтобы не тянуть 24 файла)
-  var bgSources = window.BG_GALLERY ||
-    Array.apply(null, { length: 24 }).map(function (_, i) {
-      return "assets/bg/bg-" + ("0" + (i + 1)).slice(-2) + ".jpg";
-    });
-
-  bgSources.forEach(function (src, i) {
+  BG_THEMES.forEach(function (theme, i) {
     var item = document.createElement("button");
     item.type = "button";
     item.className = "bg-gallery__item";
-    item.setAttribute("aria-label", "Фон №" + (i + 1));
-    item.innerHTML = '<img src="' + src + '" alt="Вариант фона ' + (i + 1) + '" loading="lazy" />';
+    item.setAttribute("aria-label", "Фон: " + theme[0]);
+    item.innerHTML = '<img src="' + bgSvg(theme[1], theme[2]) + '" alt="Вариант фона: ' + theme[0] + '" loading="lazy" />';
     item.addEventListener("click", function () {
       Array.prototype.slice.call(gallery.children).forEach(function (c) {
         c.classList.remove("bg-gallery__item--active");
       });
       this.classList.add("bg-gallery__item--active");
-      state.bgImage = src;
+      state.bgImage = bgSvg(theme[1], theme[2]);
       applyDesign();
     });
     gallery.appendChild(item);
