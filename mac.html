@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Демо: отчёт Wi-Fi Сенсора о собранных MAC-адресах — данные вымышленные." />
+  <title>Wi-Fi System | Отчёт о MAC (демо)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 346.5 346.5'%3E%3Ccircle cx='173.25' cy='140.023' r='40.333' fill='%2340adf4'/%3E%3C/svg%3E" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css?family=Rubik:300,400,500,700,900%7CMontserrat:300,400,500,600,700,800,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/dashboard.css?v=6" />
+  <link rel="stylesheet" href="src/pages.css?v=6" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__account">
+        <span class="sidebar__logo-badge">М</span>
+        <div>
+          <div class="sidebar__company">ООО "МСС"</div>
+          <div class="sidebar__account-id">Лицевой счёт 276148</div>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Основное меню">
+        <a class="menu__item" href="dashboard.html"><span class="menu__icon">⌂</span> Главная</a>
+        <a class="menu__item" href="hotspots.html">
+          <span class="menu__icon">📶</span> Wi-Fi хотспоты <span class="menu__count">5</span>
+        </a>
+        <a class="menu__item menu__item--active" href="mac.html"><span class="menu__icon">📡</span> Wi-Fi Сенсор</a>
+        <a class="menu__item" href="#" data-demo-link="Ваучеры"><span class="menu__icon">▤</span> Ваучеры</a>
+        <a class="menu__item" href="#" data-demo-link="Опросы"><span class="menu__icon">◷</span> Опросы</a>
+        <a class="menu__item" href="#" data-demo-link="Социальные сети"><span class="menu__icon">👥</span> Социальные сети</a>
+        <a class="menu__item" href="#" data-demo-link="Premium-доступ"><span class="menu__icon">♛</span> Premium-доступ</a>
+        <a class="menu__item" href="#" data-demo-link="Баланс"><span class="menu__icon">▦</span> Баланс</a>
+        <a class="menu__item" href="auths.html"><span class="menu__icon">📊</span> Отчёты</a>
+      </nav>
+
+      <div class="sidebar__support">
+        <div class="sidebar__support-title">Поддержка</div>
+        <div class="sidebar__support-line">☎ +7(499)348-9-007</div>
+        <div class="sidebar__support-line">✉ Написать в чат</div>
+        <div class="sidebar__support-line">▣ Документация</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="topbar__burger" id="burger" aria-label="Меню">☰</button>
+        <div class="topbar__search">
+          <input type="search" placeholder="Телефон, MAC или ваучер" aria-label="Поиск" />
+        </div>
+        <div class="topbar__right">
+          <span class="topbar__status">Все заблокированы</span>
+          <span class="topbar__balance">0 руб <small>≈ 0 дней</small></span>
+          <a class="topbar__docs" href="#" data-demo-link="Документация">▣ Документация</a>
+          <a class="topbar__logout" href="index.html" title="Выйти из демо">Выход</a>
+        </div>
+      </header>
+
+      <div class="demo-strip">Демо-режим: все данные на этой странице вымышленные</div>
+
+      <main class="content">
+        <p class="crumbs">
+          <a href="dashboard.html">Главная</a><span class="crumbs__sep">/</span>Wi-Fi Сенсор<span class="crumbs__sep">/</span><span class="crumbs__current">Отчёт о MAC</span>
+        </p>
+
+        <div class="page-head">
+          <h1 class="page-head__title">Отчёт Wi-Fi Сенсора О Собранных MAC-Адресах</h1>
+        </div>
+
+        <div class="filter">
+          <div class="filter__title">Фильтр</div>
+          <div class="filter__row">
+            <div class="filter__field" style="max-width:230px">
+              <label class="filter__label" for="f-period">Период</label>
+              <input class="input" id="f-period" value="01.12.2026 - 31.12.2026" />
+            </div>
+            <div class="filter__field" style="max-width:250px">
+              <label class="filter__label" for="f-device">Устройство</label>
+              <select class="select" id="f-device">
+                <option value="all">Все устройства</option>
+                <option>Android</option>
+                <option>iOS · Apple</option>
+                <option>Windows</option>
+              </select>
+            </div>
+            <div class="filter__field" style="flex:2 1 200px">
+              <label class="filter__label" for="f-mac">MAC адрес</label>
+              <input class="input mono" id="f-mac" placeholder="MAC адрес" />
+            </div>
+            <div class="filter__actions">
+              <button class="icon-btn" id="stat-link" title="Метрика">📈</button>
+              <button class="icon-btn" id="csv" title="Выгрузить CSV">⭳</button>
+              <button class="icon-btn icon-btn--danger" id="clear" title="Очистить фильтр">✕</button>
+              <button class="btn btn--primary" id="apply">Применить фильтр</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary">
+          <div class="summary__item">
+            <div class="summary__label">Собрано MAC-адресов</div>
+            <div class="summary__value summary__value--accent" id="sum-mac">0</div>
+          </div>
+          <div class="summary__item">
+            <div class="summary__label">Уникальных устройств</div>
+            <div class="summary__value" id="sum-dev">0</div>
+          </div>
+        </div>
+
+        <section class="panel panel--flush">
+          <div class="table-wrap">
+            <table class="dtable">
+              <thead>
+                <tr>
+                  <th>Устройство</th>
+                  <th>MAC адрес</th>
+                  <th>Дата</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="src/dashboard.js?v=6"></script>
+  <script>
+  /* Демо-данные Wi-Fi Сенсора — вымышленные. */
+  (function () {
+    "use strict";
+    var ROWS = [
+      ["Android 17 · Xiaomi 15", "4A:D8:B4:B2:88:1B", "29.12.2026 04:18"],
+      ["Windows", "28:39:26:6A:F7:D9", "29.12.2026 02:33"],
+      ["iOS · Apple iPhone", "A6:60:88:EB:0D:83", "29.12.2026 00:37"],
+      ["Windows", "CC:AF:78:0D:4D:C9", "29.12.2026 00:12"],
+      ["Windows", "64:98:0A:0A:29:83", "29.12.2026 00:09"],
+      ["iOS · Apple iPhone", "96:7A:D2:1E:22:C8", "28.12.2026 23:39"],
+      ["Windows", "28:A4:4A:6E:4F:BF", "28.12.2026 22:17"],
+      ["iOS · Apple iPhone", "7E:2D:E6:8E:63:E5", "28.12.2026 20:48"],
+      ["Android 11 · Xiaomi Redmi Note 9T", "50:8E:49:EA:63:2B", "28.12.2026 20:41"],
+      ["Android 16 · Xiaomi 14T", "8A:52:EC:C5:E1:67", "28.12.2026 20:33"],
+      ["Android 13 · Xiaomi Redmi Note 12 Pro", "E6:0D:43:94:06:4C", "28.12.2026 18:43"],
+      ["Android 16 · Vivo X100 Ultra", "BE:E6:63:FC:5D:5F", "28.12.2026 18:19"]
+    ];
+
+    function render() {
+      var dev = document.getElementById("f-device").value;
+      var mac = document.getElementById("f-mac").value.trim().toLowerCase();
+      var rows = ROWS.filter(function (r) {
+        if (dev !== "all" && r[0].indexOf(dev) === -1) return false;
+        if (mac && r[1].toLowerCase().indexOf(mac) === -1) return false;
+        return true;
+      });
+      document.getElementById("rows").innerHTML = rows.map(function (r) {
+        return "<tr><td>" + r[0] + '</td><td class="mono">' + r[1] + "</td><td>" + r[2] + "</td></tr>";
+      }).join("");
+      document.getElementById("sum-mac").textContent = rows.length;
+      document.getElementById("sum-dev").textContent = rows.length;
+    }
+
+    function toast(msg) {
+      var t = document.createElement("div");
+      t.className = "toast";
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(function () { t.remove(); }, 2200);
+    }
+
+    document.getElementById("apply").addEventListener("click", render);
+    document.getElementById("f-mac").addEventListener("input", render);
+    document.getElementById("f-device").addEventListener("change", render);
+    document.getElementById("clear").addEventListener("click", function () {
+      document.getElementById("f-device").value = "all";
+      document.getElementById("f-mac").value = "";
+      render();
+    });
+    document.getElementById("csv").addEventListener("click", function () {
+      toast("Демо-режим: выгрузка не выполняется");
+    });
+    document.getElementById("stat-link").addEventListener("click", function () {
+      toast("Демо-режим: метрика недоступна");
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>
