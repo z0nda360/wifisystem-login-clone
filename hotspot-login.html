@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Авторизация в сети Wi-Fi — демо</title>
+  <link rel="stylesheet" href="src/hotspot-login.css?v=9" />
+</head>
+<body>
+  <div class="demo-strip">Демо-режим: все данные на этой странице вымышленные</div>
+
+  <div class="spot" id="spot">
+    <main class="spot__card" id="spot-card">
+      <div class="spot__logo" id="spot-logo">М</div>
+      <h1 class="spot__title" id="spot-title">Введите свой номер телефона</h1>
+      <input class="spot__input" id="spot-phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="off" />
+      <input class="spot__input" id="spot-code" type="text" inputmode="numeric" placeholder="Код из SMS" autocomplete="off" hidden />
+      <button class="spot__btn" id="spot-btn" type="button" disabled>Продолжить</button>
+      <p class="spot__consent" id="spot-consent">Подключаясь к сети Wi-Fi, Вы соглашаетесь с правилами пользования, получаете доступ в сеть Интернет и даете свое согласие на хранение и обработку персональных данных</p>
+    </main>
+    <footer class="spot__foot">
+      <span>Русский (RU) ▾</span>
+      <span>wifisystem</span>
+    </footer>
+  </div>
+
+  <script src="src/hotspot-login.js?v=9"></script>
+</body>
+</html>
