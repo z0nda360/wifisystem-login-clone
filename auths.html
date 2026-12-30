@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Демо: отчёт об авторизациях Wi-Fi System — данные вымышленные." />
+  <title>Wi-Fi System | Авторизации (демо)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 346.5 346.5'%3E%3Ccircle cx='173.25' cy='140.023' r='40.333' fill='%2340adf4'/%3E%3C/svg%3E" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css?family=Rubik:300,400,500,700,900%7CMontserrat:300,400,500,600,700,800,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/dashboard.css?v=6" />
+  <link rel="stylesheet" href="src/pages.css?v=6" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__account">
+        <span class="sidebar__logo-badge">М</span>
+        <div>
+          <div class="sidebar__company">ООО "МСС"</div>
+          <div class="sidebar__account-id">Лицевой счёт 276148</div>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Основное меню">
+        <a class="menu__item" href="dashboard.html"><span class="menu__icon">⌂</span> Главная</a>
+        <a class="menu__item" href="hotspots.html">
+          <span class="menu__icon">📶</span> Wi-Fi хотспоты <span class="menu__count">5</span>
+        </a>
+        <a class="menu__item" href="#" data-demo-link="Wi-Fi Сенсор"><span class="menu__icon">📡</span> Wi-Fi Сенсор</a>
+        <a class="menu__item" href="#" data-demo-link="Ваучеры"><span class="menu__icon">▤</span> Ваучеры</a>
+        <a class="menu__item" href="#" data-demo-link="Опросы"><span class="menu__icon">◷</span> Опросы</a>
+        <a class="menu__item" href="#" data-demo-link="Социальные сети"><span class="menu__icon">👥</span> Социальные сети</a>
+        <a class="menu__item" href="#" data-demo-link="Premium-доступ"><span class="menu__icon">♛</span> Premium-доступ</a>
+        <a class="menu__item" href="#" data-demo-link="Баланс"><span class="menu__icon">▦</span> Баланс</a>
+        <a class="menu__item menu__item--active" href="auths.html"><span class="menu__icon">📊</span> Отчёты</a>
+      </nav>
+
+      <div class="sidebar__support">
+        <div class="sidebar__support-title">Поддержка</div>
+        <div class="sidebar__support-line">☎ +7(499)348-9-007</div>
+        <div class="sidebar__support-line">✉ Написать в чат</div>
+        <div class="sidebar__support-line">▣ Документация</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="topbar__burger" id="burger" aria-label="Меню">☰</button>
+        <div class="topbar__search">
+          <input type="search" placeholder="Телефон, MAC или ваучер" aria-label="Поиск" />
+        </div>
+        <div class="topbar__right">
+          <span class="topbar__status">Все заблокированы</span>
+          <span class="topbar__balance">0 руб <small>≈ 0 дней</small></span>
+          <a class="topbar__docs" href="#" data-demo-link="Документация">▣ Документация</a>
+          <a class="topbar__logout" href="index.html" title="Выйти из демо">Выход</a>
+        </div>
+      </header>
+
+      <div class="demo-strip">Демо-режим: все данные на этой странице вымышленные</div>
+
+      <main class="content">
+        <p class="crumbs">
+          <a href="dashboard.html">Главная</a><span class="crumbs__sep">/</span>Отчёты<span class="crumbs__sep">/</span><span class="crumbs__current">Авторизации</span>
+        </p>
+
+        <div class="page-head">
+          <h1 class="page-head__title">Авторизации</h1>
+          <p class="page-head__sub">Сессии гостей в Wi-Fi: кто входил, на каком хотспоте, сколько был в сети и сколько скачал. Время — UTC+3.</p>
+        </div>
+
+        <div class="filter">
+          <div class="filter__title">Фильтр</div>
+          <div class="filter__row">
+            <div class="filter__field" style="max-width:220px">
+              <label class="filter__label" for="f-period">Период</label>
+              <select class="select" id="f-period">
+                <option>24 декабря — 30 декабря</option>
+                <option>Последние 7 дней</option>
+                <option>Последние 30 дней</option>
+                <option>Всё время</option>
+              </select>
+            </div>
+            <div class="filter__field" style="max-width:200px">
+              <label class="filter__label" for="f-hotspot">Хотспот</label>
+              <select class="select" id="f-hotspot">
+                <option value="all">все</option>
+                <option value="akmsspro_1">akmsspro_1</option>
+                <option value="akmsspro_2">akmsspro_2 (ВЗИС 2.2 РХА)</option>
+                <option value="akmsspro_3">akmsspro_3 (ФОРТНЕТ ПЛАТНЫЙ)</option>
+                <option value="akmsspro_4">akmsspro_4</option>
+                <option value="akmsspro_5">akmsspro_5 (Premium)</option>
+              </select>
+            </div>
+            <div class="filter__field" style="max-width:200px">
+              <label class="filter__label" for="f-method">Способ входа</label>
+              <select class="select" id="f-method">
+                <option value="all">все</option>
+                <option value="call">Звонок</option>
+                <option value="sms">SMS</option>
+                <option value="social">Соцсети</option>
+              </select>
+            </div>
+            <div class="filter__field" style="flex:2 1 220px">
+              <label class="filter__label" for="f-search">Телефон или MAC</label>
+              <input class="input" id="f-search" type="search" placeholder="Телефон или MAC" />
+            </div>
+            <div class="filter__actions">
+              <button class="btn btn--primary" id="apply">Применить фильтр</button>
+              <button class="btn btn--ghost" id="reset">Сбросить</button>
+              <button class="btn btn--ghost" id="export">⭳ Выгрузить</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary">
+          <div class="summary__item">
+            <div class="summary__label">Всего авторизаций за период</div>
+            <div class="summary__value summary__value--accent" id="sum-count">0</div>
+          </div>
+          <div class="summary__item">
+            <div class="summary__label">Уникальных посетителей</div>
+            <div class="summary__value" id="sum-unique">0</div>
+          </div>
+          <div class="summary__item">
+            <div class="summary__label">Скачано всего</div>
+            <div class="summary__value" id="sum-down">0 МБ</div>
+          </div>
+          <div class="summary__item">
+            <div class="summary__label">Отдано всего</div>
+            <div class="summary__value" id="sum-up">0 МБ</div>
+          </div>
+        </div>
+
+        <section class="panel panel--flush">
+          <div class="table-wrap">
+            <table class="dtable">
+              <thead>
+                <tr>
+                  <th>Начало сессии ↓</th>
+                  <th>Пользователь</th>
+                  <th>Устройство</th>
+                  <th>Хотспот</th>
+                  <th class="num">Скачано, МБ</th>
+                  <th class="num">Отдано, МБ</th>
+                  <th class="num">Время, мин</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="src/dashboard.js?v=6"></script>
+  <script src="src/auths.js?v=6"></script>
+</body>
+</html>

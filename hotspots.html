@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Демо: список Wi-Fi хотспотов Wi-Fi System — данные вымышленные." />
+  <title>Wi-Fi System | Wi-Fi Хотспоты (демо)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 346.5 346.5'%3E%3Ccircle cx='173.25' cy='140.023' r='40.333' fill='%2340adf4'/%3E%3C/svg%3E" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css?family=Rubik:300,400,500,700,900%7CMontserrat:300,400,500,600,700,800,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/dashboard.css?v=6" />
+  <link rel="stylesheet" href="src/pages.css?v=6" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__account">
+        <span class="sidebar__logo-badge">М</span>
+        <div>
+          <div class="sidebar__company">ООО "МСС"</div>
+          <div class="sidebar__account-id">Лицевой счёт 276148</div>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Основное меню">
+        <a class="menu__item" href="dashboard.html"><span class="menu__icon">⌂</span> Главная</a>
+        <a class="menu__item menu__item--active" href="hotspots.html">
+          <span class="menu__icon">📶</span> Wi-Fi хотспоты <span class="menu__count">5</span>
+        </a>
+        <a class="menu__item" href="#" data-demo-link="Wi-Fi Сенсор"><span class="menu__icon">📡</span> Wi-Fi Сенсор</a>
+        <a class="menu__item" href="#" data-demo-link="Ваучеры"><span class="menu__icon">▤</span> Ваучеры</a>
+        <a class="menu__item" href="#" data-demo-link="Опросы"><span class="menu__icon">◷</span> Опросы</a>
+        <a class="menu__item" href="#" data-demo-link="Социальные сети"><span class="menu__icon">👥</span> Социальные сети</a>
+        <a class="menu__item" href="#" data-demo-link="Premium-доступ"><span class="menu__icon">♛</span> Premium-доступ</a>
+        <a class="menu__item" href="#" data-demo-link="Баланс"><span class="menu__icon">▦</span> Баланс</a>
+        <a class="menu__item" href="auths.html"><span class="menu__icon">📊</span> Отчёты</a>
+      </nav>
+
+      <div class="sidebar__support">
+        <div class="sidebar__support-title">Поддержка</div>
+        <div class="sidebar__support-line">☎ +7(499)348-9-007</div>
+        <div class="sidebar__support-line">✉ Написать в чат</div>
+        <div class="sidebar__support-line">▣ Документация</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="topbar__burger" id="burger" aria-label="Меню">☰</button>
+        <div class="topbar__search">
+          <input type="search" placeholder="Телефон, MAC или ваучер" aria-label="Поиск" />
+        </div>
+        <div class="topbar__right">
+          <span class="topbar__status">Все заблокированы</span>
+          <span class="topbar__balance">0 руб <small>≈ 0 дней</small></span>
+          <a class="topbar__docs" href="#" data-demo-link="Документация">▣ Документация</a>
+          <a class="topbar__logout" href="index.html" title="Выйти из демо">Выход</a>
+        </div>
+      </header>
+
+      <div class="demo-strip">Демо-режим: все данные на этой странице вымышленные</div>
+
+      <main class="content">
+        <p class="crumbs">
+          <a href="dashboard.html">Главная</a><span class="crumbs__sep">/</span>Wi-Fi Хотспоты<span class="crumbs__sep">/</span><span class="crumbs__current">Все Wi-Fi Хотспоты</span>
+        </p>
+
+        <div class="page-head">
+          <h1 class="page-head__title">Список Wi-Fi Хотспотов</h1>
+        </div>
+
+        <div style="margin-bottom:14px">
+          <button class="btn btn--primary" id="add-hotspot">＋ Добавить Хотспот</button>
+        </div>
+
+        <section class="panel panel--flush">
+          <div class="table-wrap">
+            <table class="dtable">
+              <thead>
+                <tr>
+                  <th>Идентификатор (NAS ID)</th>
+                  <th>Тип идентификации</th>
+                  <th>Описание</th>
+                  <th class="num">Скорость</th>
+                  <th>Загрузка</th>
+                  <th class="num">Статус</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="src/dashboard.js?v=6"></script>
+  <script>
+  /* Демо-данные хотспотов — вымышленные. */
+  (function () {
+    "use strict";
+    var HOTSPOTS = [
+      { id: "akmsspro_1", auth: "CALLERID", desc: "", speed: 5, load: 0 },
+      { id: "akmsspro_2", auth: "CALLERID", desc: "ВЗИС 2.2 РХА", speed: 8, load: 1 },
+      { id: "akmsspro_3", auth: "PREMIUM+FREE", desc: "ФОРТНЕТ ПЛАТНЫЙ", speed: 10, load: 0 },
+      { id: "akmsspro_4", auth: "Voicecall", desc: "", speed: 5, load: 0 },
+      { id: "akmsspro_5", auth: "PREMIUM", desc: "Premium", speed: 10, load: 0 }
+    ];
+
+    function loadbar(n) {
+      var segs = "";
+      for (var i = 0; i < 12; i++) {
+        segs += '<span class="loadbar__seg' + (i < n ? " loadbar__seg--on" : "") + '"></span>';
+      }
+      return '<span class="loadbar">' + segs + "</span>";
+    }
+
+    document.getElementById("rows").innerHTML = HOTSPOTS.map(function (h) {
+      return (
+        "<tr>" +
+        '<td><a href="hotspot-edit.html?id=' + h.id + '">' + h.id + "</a></td>" +
+        "<td>" + h.auth + "</td>" +
+        "<td>" + (h.desc || '<span class="muted">—</span>') + "</td>" +
+        '<td class="num"><a href="hotspot-edit.html?id=' + h.id + '#speed" title="Изменить скорость"><span class="badge badge--blue">' + h.speed + " Мбит/с</span></a></td>" +
+        "<td>" + loadbar(h.load) + "</td>" +
+        '<td class="num"><span class="status-off" title="Хотспот недоступен">⊗</span></td>' +
+        "</tr>"
+      );
+    }).join("");
+
+    document.getElementById("add-hotspot").addEventListener("click", function () {
+      var toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = "Демо-режим: добавление хотспота недоступно";
+      document.body.appendChild(toast);
+      setTimeout(function () { toast.remove(); }, 2200);
+    });
+  })();
+  </script>
+</body>
+</html>
