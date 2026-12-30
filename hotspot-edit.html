@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Демо: редактирование хотспота Wi-Fi System — данные вымышленные." />
+  <title>Wi-Fi System | Редактировать Хотспот (демо)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 346.5 346.5'%3E%3Ccircle cx='173.25' cy='140.023' r='40.333' fill='%2340adf4'/%3E%3C/svg%3E" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css?family=Rubik:300,400,500,700,900%7CMontserrat:300,400,500,600,700,800,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/dashboard.css?v=7" />
+  <link rel="stylesheet" href="src/pages.css?v=7" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__account">
+        <span class="sidebar__logo-badge">М</span>
+        <div>
+          <div class="sidebar__company">ООО "МСС"</div>
+          <div class="sidebar__account-id">Лицевой счёт 276148</div>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Основное меню">
+        <a class="menu__item" href="dashboard.html"><span class="menu__icon">⌂</span> Главная</a>
+        <a class="menu__item menu__item--active" href="hotspots.html">
+          <span class="menu__icon">📶</span> Wi-Fi хотспоты <span class="menu__count">5</span>
+        </a>
+        <a class="menu__item" href="#" data-demo-link="Wi-Fi Сенсор"><span class="menu__icon">📡</span> Wi-Fi Сенсор</a>
+        <a class="menu__item" href="#" data-demo-link="Ваучеры"><span class="menu__icon">▤</span> Ваучеры</a>
+        <a class="menu__item" href="#" data-demo-link="Опросы"><span class="menu__icon">◷</span> Опросы</a>
+        <a class="menu__item" href="#" data-demo-link="Социальные сети"><span class="menu__icon">👥</span> Социальные сети</a>
+        <a class="menu__item" href="#" data-demo-link="Premium-доступ"><span class="menu__icon">♛</span> Premium-доступ</a>
+        <a class="menu__item" href="#" data-demo-link="Баланс"><span class="menu__icon">▦</span> Баланс</a>
+        <div class="menu__group" id="reports-group">
+          <button class="menu__item menu__item--btn" type="button" aria-expanded="false" id="reports-toggle">
+            <span class="menu__icon">📊</span> Отчёты <span class="menu__chev">▸</span>
+          </button>
+          <div class="menu__sub" hidden>
+            <a class="menu__sub-item" href="#" data-demo-link="Отчёт о SMS и звонках">Отчёт о SMS и звонках</a>
+            <a class="menu__sub-item" href="auths.html">Отчёт об авторизациях</a>
+            <a class="menu__sub-item" href="#" data-demo-link="Телефоны посетителей">Телефоны посетителей</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar__support">
+        <div class="sidebar__support-title">Поддержка</div>
+        <div class="sidebar__support-line">☎ +7(499)348-9-007</div>
+        <div class="sidebar__support-line">✉ Написать в чат</div>
+        <div class="sidebar__support-line">▣ Документация</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="topbar__burger" id="burger" aria-label="Меню">☰</button>
+        <div class="topbar__search">
+          <input type="search" placeholder="Телефон, MAC или ваучер" aria-label="Поиск" />
+        </div>
+        <div class="topbar__right">
+          <span class="topbar__status">Все заблокированы</span>
+          <span class="topbar__balance">0 руб <small>≈ 0 дней</small></span>
+          <a class="topbar__docs" href="#" data-demo-link="Документация">▣ Документация</a>
+          <a class="topbar__logout" href="index.html" title="Выйти из демо">Выход</a>
+        </div>
+      </header>
+
+      <div class="demo-strip">Демо-режим: все данные на этой странице вымышленные</div>
+
+      <main class="content">
+        <p class="crumbs">
+          <a href="dashboard.html">Главная</a><span class="crumbs__sep">/</span><a href="hotspots.html">Wi-Fi Хотспоты</a><span class="crumbs__sep">/</span><span class="crumbs__current">Редактировать Хотспот</span>
+        </p>
+
+        <div class="page-head">
+          <h1 class="page-head__title">Редактировать Хотспот <span class="muted mono" id="head-id"></span></h1>
+        </div>
+
+        <div class="ptabs" role="tablist" aria-label="Настройки хотспота">
+          <button class="ptabs__tab ptabs__tab--active" role="tab" data-panel="panel-settings" aria-selected="true">Настройки</button>
+          <button class="ptabs__tab" role="tab" data-panel="panel-design" aria-selected="false">Дизайн</button>
+          <button class="ptabs__tab" role="tab" data-panel="panel-ads" aria-selected="false">Реклама</button>
+          <button class="ptabs__tab" role="tab" data-panel="panel-extra" aria-selected="false">Дополнительные функции</button>
+        </div>
+
+        <!-- ======= Настройки ======= -->
+        <section class="ptabs__panel" id="panel-settings" role="tabpanel">
+          <div class="form-card">
+            <div class="form-row">
+              <label class="form-row__label" for="f-desc">Описание</label>
+              <textarea class="input" id="f-desc" rows="2">ВЗИС 2.2 РХА</textarea>
+            </div>
+
+            <div class="form-row">
+              <label class="form-row__label" for="f-nas">Идентификатор хотспота (NAS ID)</label>
+              <input class="input mono" id="f-nas" value="akmsspro_2" />
+            </div>
+
+            <div class="form-row">
+              <label class="form-row__label" for="f-secret">Пароль (UAM Secret)</label>
+              <input class="input mono" id="f-secret" value="AaKrBbcq" />
+            </div>
+
+            <div class="form-row" id="speed">
+              <label class="form-row__label" for="f-speed">Скорость на каждого клиента, мегабит/сек</label>
+              <div class="speed">
+                <span class="speed__value" id="speed-value">8 Мбит/с</span>
+                <input class="speed__range" type="range" id="f-speed" min="1" max="100" value="8" />
+                <button class="speed__manual" type="button" id="speed-manual">установить вручную</button>
+              </div>
+              <div class="form-row__hint">Ограничение действует на каждого авторизованного клиента этого хотспота.</div>
+            </div>
+
+            <div class="form-row">
+              <label class="form-row__label" for="f-redirect">Ссылка для перенаправления пользователя</label>
+              <input class="input" id="f-redirect" placeholder="Начинается с http://" />
+            </div>
+
+            <div class="form-actions">
+              <a class="btn btn--ghost" href="hotspots.html">Отменить</a>
+              <button class="btn btn--primary" id="save-settings" type="button">Сохранить</button>
+            </div>
+          </div>
+
+          <div class="guide">
+            <h2 class="guide__title">Инструкции по настройке</h2>
+            <details>
+              <summary>Конфигурация MikroTik</summary>
+              <div class="guide__body">
+                1. Откройте RouterOS: <code>/ip hotspot profile</code> → добавьте профиль с <code>nas-id=akmsspro_2</code>.<br />
+                2. Укажите RADIUS-сервер <code>radius.wifisystem.ru</code>, порт <code>1812</code>, секрет <code>AaKrBbcq</code>.<br />
+                3. Включите <code>use-radius=yes</code> в профиле хотспота.
+              </div>
+            </details>
+            <details>
+              <summary>Конфигурация Keenetic, Netcraze</summary>
+              <div class="guide__body">
+                1. Веб-конфигуратор → «Интернет-фильтр» → подключите RADIUS-авторизацию.<br />
+                2. Параметры: NAS ID <code>akmsspro_2</code>, секрет <code>AaKrBbcq</code>.<br />
+                3. Портал перенаправления: <code>https://lk.wifisystem.ru/uam</code>.
+              </div>
+            </details>
+            <details>
+              <summary>Конфигурация OpenWRT</summary>
+              <div class="guide__body">
+                1. Установите пакеты <code>coova-chilli</code> и <code>freeradius-client</code>.<br />
+                2. В <code>/etc/config/chilli</code> задайте <code>radiusnasid akmsspro_2</code> и <code>uamsecret AaKrBbcq</code>.<br />
+                3. Перезапустите: <code>/etc/init.d/chilli restart</code>.
+              </div>
+            </details>
+            <details>
+              <summary>Конфигурация DD-WRT</summary>
+              <div class="guide__body">
+                1. Services → Hotspot → включите Chillispot.<br />
+                2. RADIUS NAS ID: <code>akmsspro_2</code>, Shared Key: <code>AaKrBbcq</code>.<br />
+                3. UAM Server: <code>https://lk.wifisystem.ru/uam</code>.
+              </div>
+            </details>
+            <details>
+              <summary>Конфигурация pfSense</summary>
+              <div class="guide__body">
+                1. Services → Captive Portal → зона портала → включите RADIUS.<br />
+                2. NAS ID: <code>akmsspro_2</code>, Shared Secret: <code>AaKrBbcq</code>.<br />
+                3. Сохраните и примените конфигурацию.
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ======= Дизайн ======= -->
+        <section class="ptabs__panel" id="panel-design" role="tabpanel" hidden>
+          <div class="designer2">
+            <div class="designer2__form form-card">
+              <div class="designer2__grid">
+                <div>
+                  <div class="form-row">
+                    <span class="form-row__label">Логотип <span class="hint-q" title="Логотип компании на странице авторизации гостя">?</span></span>
+                    <div class="file-row">
+                      <label class="btn btn--ghost file-row__btn">
+                        Выберите файл
+                        <input type="file" id="d-logo-file" accept="image/*" hidden />
+                      </label>
+                      <span class="file-row__name" id="d-logo-name">Файл не выбран</span>
+                    </div>
+                    <button class="link-btn" id="d-logo-remove" type="button">✕ Удалить логотип</button>
+                  </div>
+
+                  <div class="form-row">
+                    <span class="form-row__label">Фон <span class="hint-q" title="Фоновое изображение страницы авторизации">?</span></span>
+                    <label class="radio"><input type="radio" name="bg-mode" value="none" id="bg-none" /> Без фона</label>
+                    <label class="radio"><input type="radio" name="bg-mode" value="gallery" id="bg-mode-gallery" checked /> Выбрать фон</label>
+                    <label class="radio"><input type="radio" name="bg-mode" value="custom" id="bg-custom" /> Загрузить свой фон</label>
+                    <div class="file-row" id="d-bg-file-row" hidden>
+                      <label class="btn btn--ghost file-row__btn">
+                        Выберите файл
+                        <input type="file" id="d-bg-file" accept="image/*" hidden />
+                      </label>
+                      <span class="file-row__name" id="d-bg-name">Файл не выбран</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="form-row">
+                    <label class="form-row__label" for="d-title">Заголовок страницы авторизации</label>
+                    <input class="input" id="d-title" value="Добро пожаловать в ВЗИС 2.2 РХА" />
+                  </div>
+                  <div class="form-row">
+                    <label class="form-row__label" for="d-text-color">Цвет текста</label>
+                    <div class="color-field">
+                      <input class="input mono" id="d-text-color" value="rgb(18,71,128)" />
+                      <input type="color" id="d-text-pick" value="#124780" />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <label class="form-row__label" for="d-text-size">Размер текста</label>
+                    <input class="range" type="range" id="d-text-size" min="12" max="30" value="16" />
+                  </div>
+                  <div class="form-row">
+                    <label class="form-row__label" for="d-card-rgba">Цвет и прозрачность подложки</label>
+                    <div class="color-field">
+                      <input class="input mono" id="d-card-rgba" value="rgba(255,255,255,0.6)" />
+                      <input type="color" id="d-card-pick" value="#ffffff" />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <label class="form-row__label" for="d-dim">Затемнение фона, %</label>
+                    <input class="range" type="range" id="d-dim" min="0" max="100" value="0" />
+                  </div>
+                  <div class="form-row">
+                    <label class="form-row__label" for="d-fields-rgba">Цвет и прозрачность фона полей и кнопки</label>
+                    <div class="color-field">
+                      <input class="input mono" id="d-fields-rgba" value="rgba(255,255,255,0.9)" />
+                      <input type="color" id="d-fields-pick" value="#ffffff" />
+                    </div>
+                  </div>
+                  <button class="link-btn" id="d-reset" type="button">Восстановить по умолчанию</button>
+                </div>
+              </div>
+
+              <div class="bg-gallery" id="bg-gallery"></div>
+
+              <div class="form-actions">
+                <button class="btn btn--ghost" id="d-cancel" type="button">Отменить</button>
+                <button class="btn btn--primary" id="d-save" type="button">Сохранить</button>
+              </div>
+            </div>
+
+            <div class="designer2__preview">
+              <div class="device-toggle">
+                <button class="device-toggle__btn device-toggle__btn--active" id="dev-phone" type="button" title="Предпросмотр: телефон">📱</button>
+                <button class="device-toggle__btn" id="dev-desktop" type="button" title="Предпросмотр: компьютер">🖥</button>
+              </div>
+              <div class="phone" id="preview-device">
+                <div class="phone__screen" id="preview-bg">
+                  <div class="phone__dim" id="preview-dim"></div>
+                  <div class="phone__card" id="preview-card">
+                    <span class="phone__logo" id="preview-logo">М</span>
+                    <h3 class="phone__title" id="preview-title">Добро пожаловать в ВЗИС 2.2 РХА</h3>
+                    <input class="phone__input" id="preview-phone" type="tel" inputmode="tel" placeholder="Номер телефона" autocomplete="off" />
+                    <input class="phone__input" id="preview-code" type="text" inputmode="numeric" placeholder="Код из SMS" autocomplete="off" hidden />
+                    <button class="phone__btn" id="preview-btn" type="button" disabled>Получить код</button>
+                    <div class="phone__demo-note" id="preview-note">Демо-предпросмотр: введите номер, как гость на странице авторизации</div>
+                  </div>
+                  <div class="phone__foot">
+                    <span>Русский (RU) ▾</span>
+                    <span>wifisystem</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="unblock-row">
+            <button class="link-btn link-btn--danger" id="d-unblock" type="button">✕ Разблокировать хотспот</button>
+          </div>
+        </section>
+
+        <!-- ======= Реклама ======= -->
+        <section class="ptabs__panel" id="panel-ads" role="tabpanel" hidden>
+          <div class="form-card">
+            <p class="muted">Демо-режим: настройка рекламы на странице авторизации недоступна. В оригинале здесь подключаются рекламные кампании.</p>
+          </div>
+        </section>
+
+        <!-- ======= Дополнительные функции ======= -->
+        <section class="ptabs__panel" id="panel-extra" role="tabpanel" hidden>
+          <div class="form-card">
+            <p class="muted">Демо-режим: дополнительные функции (опросы, сбор e-mail, день рождения) недоступны.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="src/dashboard.js?v=7"></script>
+  <script src="src/bg-data.js?v=7"></script>
+  <script src="src/hotspot-edit.js?v=7"></script>
+</body>
+</html>
