@@ -104,7 +104,14 @@
         email.value.trim().toLowerCase() === "demo@wifisystem.ru" &&
         password.value === "demo1234";
       if (isDemo) {
-        showAlert("success", "Вход выполнен (демо-режим). Перенаправление…");
+        // Плашка успеха + ссылка для ручного перехода (на случай блокировки редиректа).
+        alertBox.className = "alert alert--success";
+        alertBox.innerHTML =
+          INFO_ICON +
+          "<span></span> <a class=\"alert__link\" href=\"dashboard.html\">Открыть кабинет →</a>";
+        alertBox.querySelector("span").textContent =
+          "Вход выполнен (демо-режим). Перенаправление…";
+        alertBox.hidden = false;
         // Как на оригинале: успешный вход перенаправляет на главную страницу кабинета.
         setTimeout(function () {
           window.location.href = "dashboard.html";
