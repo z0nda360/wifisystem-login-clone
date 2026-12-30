@@ -170,7 +170,7 @@
       '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0" stop-color="' + c1 + '"/>' +
       '<stop offset="1" stop-color="' + c2 + '"/>' +
-      "</Gradient></defs>".replace("Gradient", "linearGradient") +
+      "</linearGradient></defs>" +
       '<rect width="240" height="160" fill="url(#g)"/></svg>';
     return "data:image/svg+xml," + encodeURIComponent(svg);
   }
