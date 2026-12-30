@@ -17,6 +17,9 @@
     setTimeout(function () { el.remove(); }, ms || 2600);
   }
 
+  function $(sel) { return document.querySelector(sel); }
+  function digits(s) { return String(s).replace(/\D/g, ""); }
+
   /* ---------- Вкладки ---------- */
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".ptabs__tab"));
@@ -71,76 +74,81 @@
   /* ---------- Конструктор дизайна ---------- */
 
   var previewBg = document.getElementById("preview-bg");
-  var previewDim = document.getElementById("preview-dim");
   var previewCard = document.getElementById("preview-card");
   var previewLogo = document.getElementById("preview-logo");
   var previewTitle = document.getElementById("preview-title");
+  var previewConsent = document.getElementById("preview-consent");
   var previewBtn = document.getElementById("preview-btn");
   var previewPhone = document.getElementById("preview-phone");
   var previewCode = document.getElementById("preview-code");
-  var previewNote = document.getElementById("preview-note");
   var previewDevice = document.getElementById("preview-device");
 
-  var NOTE_DEFAULT = "Демо-предпросмотр: введите номер, как гость на странице авторизации";
-
   var DEFAULTS = {
-    title: "Добро пожаловать в ВЗИС 2.2 РХА",
-    textColor: "rgb(18,71,128)",
-    textSize: "16",
-    cardRgba: "rgba(255,255,255,0.6)",
-    dim: "0",
-    fieldsRgba: "rgba(255,255,255,0.9)",
-    bgImage: "",
-    logo: ""
+    name: "МСС",
+    bg: "",            // "" = градиент по умолчанию
+    logo: "",
+    logoSize: 72,
+    corners: 10,
+    frameOn: false,
+    frameColor: "#ffffff",
+    inputBg: "#6fa8dc",
+    inputText: "#ffffff",
+    btnBg: "#ffffff",
+    btnText: "#1f3864",
+    textColor: "#ffffff"
   };
 
-  var state = {
-    title: DEFAULTS.title,
-    textColor: DEFAULTS.textColor,
-    textSize: DEFAULTS.textSize,
-    cardRgba: DEFAULTS.cardRgba,
-    dim: DEFAULTS.dim,
-    fieldsRgba: DEFAULTS.fieldsRgba,
-    bgImage: DEFAULTS.bgImage,
-    logo: DEFAULTS.logo
-  };
+  var state = {};
+  function resetState() {
+    for (var k in DEFAULTS) state[k] = DEFAULTS[k];
+  }
+  resetState();
 
   function applyDesign() {
-    previewTitle.textContent = state.title;
-    previewTitle.style.color = state.textColor;
-    previewTitle.style.fontSize = state.textSize + "px";
-    previewCard.style.background = state.cardRgba;
-    previewDim.style.opacity = Number(state.dim) / 100;
-    previewPhone.style.background = state.fieldsRgba;
-    previewCode.style.background = state.fieldsRgba;
-    previewBtn.style.background = state.fieldsRgba;
-    previewBtn.style.color = contrastColor(state.fieldsRgba);
-
-    if (state.bgImage) {
-      previewBg.style.backgroundImage = "url('" + state.bgImage + "')";
+    // Фон
+    if (state.bg) {
+      previewBg.style.backgroundImage = "url('" + state.bg + "')";
     } else {
       previewBg.style.backgroundImage = "linear-gradient(45deg,#6078ea,#17ead9)";
     }
 
+    // Карточка: углы + рамка
+    previewCard.style.borderRadius = state.corners + "px";
+    previewCard.style.border = state.frameOn ? "3px solid " + state.frameColor : "3px solid transparent";
+
+    // Логотип: размер + картинка или буква
+    previewLogo.style.width = state.logoSize + "px";
+    previewLogo.style.height = state.logoSize + "px";
+    previewLogo.style.fontSize = Math.round(state.logoSize * 0.42) + "px";
     if (state.logo) {
-      previewLogo.innerHTML = '<img src="' + state.logo + '" alt="Логотип" />';
+      if (!previewLogo.querySelector("img")) previewLogo.innerHTML = "";
+      var img = previewLogo.querySelector("img");
+      if (!img) {
+        img = document.createElement("img");
+        img.alt = "Логотип";
+        previewLogo.appendChild(img);
+      }
+      img.src = state.logo;
     } else {
       previewLogo.textContent = "М";
     }
+
+    // Текст и согласие
+    previewTitle.style.color = state.textColor;
+    previewConsent.style.color = state.textColor;
+
+    // Поле ввода
+    previewPhone.style.background = state.inputBg;
+    previewPhone.style.color = state.inputText;
+    previewCode.style.background = state.inputBg;
+    previewCode.style.color = state.inputText;
+
+    // Кнопка
+    previewBtn.style.background = state.btnBg;
+    previewBtn.style.color = state.btnText;
   }
 
-  // подобрать читаемый цвет текста кнопки
-  function contrastColor(rgba) {
-    var m = String(rgba).match(/rgba?\(([^)]+)\)/);
-    if (!m) return "#464646";
-    var p = m[1].split(",").map(function (x) { return parseFloat(x); });
-    var a = p.length > 3 ? p[3] : 1;
-    var lum = 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2];
-    // светлая полупрозрачная подложка → тёмный текст, иначе белый
-    return lum * a > 140 ? "#12406e" : "#ffffff";
-  }
-
-  /* Галерея фонов: 24 SVG-градиента (data-URI, текст — без бинарных файлов) */
+  /* Галерея фонов: SVG-градиенты (текст, без бинарных файлов) */
 
   var BG_THEMES = [
     ["coffee", "#604228", "#b48c64"], ["latte", "#c8a078", "#f5e6d2"],
@@ -162,70 +170,80 @@
       '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0" stop-color="' + c1 + '"/>' +
       '<stop offset="1" stop-color="' + c2 + '"/>' +
-      "</linearGradient></defs>" +
+      "</Gradient></defs>".replace("Gradient", "linearGradient") +
       '<rect width="240" height="160" fill="url(#g)"/></svg>';
     return "data:image/svg+xml," + encodeURIComponent(svg);
   }
 
   var gallery = document.getElementById("bg-gallery");
-  var bgFileRow = document.getElementById("d-bg-file-row");
 
-  BG_THEMES.forEach(function (theme, i) {
+  BG_THEMES.forEach(function (theme) {
     var item = document.createElement("button");
     item.type = "button";
     item.className = "bg-gallery__item";
     item.setAttribute("aria-label", "Фон: " + theme[0]);
-    item.innerHTML = '<img src="' + bgSvg(theme[1], theme[2]) + '" alt="Вариант фона: ' + theme[0] + '" loading="lazy" />';
+    item.innerHTML = '<img src="' + bgSvg(theme[1], theme[2]) + '" alt="Фон: ' + theme[0] + '" loading="lazy" />';
     item.addEventListener("click", function () {
       Array.prototype.slice.call(gallery.children).forEach(function (c) {
         c.classList.remove("bg-gallery__item--active");
       });
       this.classList.add("bg-gallery__item--active");
-      state.bgImage = bgSvg(theme[1], theme[2]);
+      state.bg = bgSvg(theme[1], theme[2]);
       applyDesign();
     });
     gallery.appendChild(item);
   });
 
-  /* Режим фона: без фона / галерея / свой файл */
+  /* Фон: скрыть / сбросить / загрузить файл */
 
-  var bgModes = document.querySelectorAll('input[name="bg-mode"]');
+  var bgHidden = false;
 
-  function syncBgMode() {
-    var mode = document.querySelector('input[name="bg-mode"]:checked').value;
-    gallery.hidden = mode !== "gallery";
-    bgFileRow.hidden = mode !== "custom";
-    if (mode === "none") {
-      state.bgImage = "";
+  document.getElementById("c-bg-hide").addEventListener("click", function () {
+    bgHidden = !bgHidden;
+    if (bgHidden) {
+      previewBg.style.backgroundImage = "none";
+      previewBg.style.backgroundColor = "#e9edf5";
+    } else {
+      previewBg.style.backgroundColor = "";
+      previewBg.style.backgroundImage = state.bg ? "url('" + state.bg + "')" : "linear-gradient(45deg,#6078ea,#17ead9)";
+    }
+    this.textContent = bgHidden ? "🚫" : "👁";
+    this.title = bgHidden ? "Показать фон" : "Скрыть фон";
+  });
+
+  document.getElementById("c-bg-reset").addEventListener("click", function () {
+    state.bg = "";
+    bgHidden = false;
+    document.getElementById("c-bg-hide").textContent = "👁";
+    Array.prototype.slice.call(gallery.children).forEach(function (c) {
+      c.classList.remove("bg-gallery__item--active");
+    });
+    applyDesign();
+  });
+
+  document.getElementById("c-bg-file").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    toast("Фон загружен: " + file.name, 1800);
+    var reader = new FileReader();
+    reader.onload = function () {
+      state.bg = reader.result;
+      bgHidden = false;
+      document.getElementById("c-bg-hide").textContent = "👁";
       Array.prototype.slice.call(gallery.children).forEach(function (c) {
         c.classList.remove("bg-gallery__item--active");
       });
-      applyDesign();
-    }
-  }
-
-  Array.prototype.slice.call(bgModes).forEach(function (r) {
-    r.addEventListener("change", syncBgMode);
-  });
-
-  document.getElementById("d-bg-file").addEventListener("change", function (e) {
-    var file = e.target.files && e.target.files[0];
-    if (!file) return;
-    document.getElementById("d-bg-name").textContent = file.name;
-    var reader = new FileReader();
-    reader.onload = function () {
-      state.bgImage = reader.result;
       applyDesign();
     };
     reader.readAsDataURL(file);
   });
 
-  /* Логотип */
+  /* Логотип: загрузить / удалить / размер */
 
-  document.getElementById("d-logo-file").addEventListener("change", function (e) {
+  document.getElementById("c-logo-file").addEventListener("change", function (e) {
     var file = e.target.files && e.target.files[0];
     if (!file) return;
-    document.getElementById("d-logo-name").textContent = file.name;
+    toast("Логотип загружен: " + file.name, 1800);
     var reader = new FileReader();
     reader.onload = function () {
       state.logo = reader.result;
@@ -234,70 +252,93 @@
     reader.readAsDataURL(file);
   });
 
-  document.getElementById("d-logo-remove").addEventListener("click", function () {
+  document.getElementById("c-logo-del").addEventListener("click", function () {
     state.logo = "";
-    document.getElementById("d-logo-name").textContent = "Файл не выбран";
-    document.getElementById("d-logo-file").value = "";
+    document.getElementById("c-logo-file").value = "";
     applyDesign();
   });
 
-  /* Текст, подложка, поля */
-
-  document.getElementById("d-title").addEventListener("input", function (e) {
-    state.title = e.target.value;
+  document.getElementById("c-logo-size").addEventListener("input", function (e) {
+    state.logoSize = Number(e.target.value);
     applyDesign();
   });
 
-  function bindColor(inputId, pickId, key) {
-    var input = document.getElementById(inputId);
-    var pick = document.getElementById(pickId);
-    if (!input) return;
-    input.addEventListener("input", function () {
-      state[key] = input.value;
-      applyDesign();
-    });
-    if (pick) {
-      pick.addEventListener("input", function () {
-        // при выборе в палитре сохраняем прозрачность из текущего значения
-        var m = String(state[key]).match(/,\s*([\d.]+)\s*\)\s*$/);
-        var alpha = m ? m[1] : "1";
-        state[key] = hexToRgba(pick.value, alpha);
-        input.value = state[key];
-        applyDesign();
-      });
-    }
-  }
+  /* Углы карточки */
 
-  function hexToRgba(hex, alpha) {
-    var h = hex.replace("#", "");
-    var r = parseInt(h.slice(0, 2), 16);
-    var g = parseInt(h.slice(2, 4), 16);
-    var b = parseInt(h.slice(4, 6), 16);
-    return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
-  }
-
-  bindColor("d-text-color", "d-text-pick", "textColor");
-  bindColor("d-card-rgba", "d-card-pick", "cardRgba");
-  bindColor("d-fields-rgba", "d-fields-pick", "fieldsRgba");
-
-  document.getElementById("d-text-size").addEventListener("input", function (e) {
-    state.textSize = e.target.value;
+  document.getElementById("c-corners").addEventListener("input", function (e) {
+    state.corners = Number(e.target.value);
     applyDesign();
   });
 
-  document.getElementById("d-dim").addEventListener("input", function (e) {
-    state.dim = e.target.value;
+  /* Рамка */
+
+  document.getElementById("c-frame-toggle").addEventListener("click", function () {
+    state.frameOn = !state.frameOn;
+    this.textContent = state.frameOn ? "👁" : "🚫";
     applyDesign();
   });
 
-  /* Живой предпросмотр авторизации: телефон → код → подключение */
+  document.getElementById("c-frame-color").addEventListener("input", function (e) {
+    state.frameColor = e.target.value;
+    state.frameOn = true;
+    document.getElementById("c-frame-toggle").textContent = "👁";
+    applyDesign();
+  });
 
-  function digits(s) {
-    return String(s).replace(/\D/g, "");
+  /* Цвета: поле ввода, кнопка, текст */
+
+  document.getElementById("c-in-bg").addEventListener("input", function (e) {
+    state.inputBg = e.target.value;
+    applyDesign();
+  });
+
+  document.getElementById("c-in-text").addEventListener("input", function (e) {
+    state.inputText = e.target.value;
+    applyDesign();
+  });
+
+  document.getElementById("c-btn-bg").addEventListener("input", function (e) {
+    state.btnBg = e.target.value;
+    applyDesign();
+  });
+
+  document.getElementById("c-btn-text").addEventListener("input", function (e) {
+    state.btnText = e.target.value;
+    applyDesign();
+  });
+
+  document.getElementById("c-text-color").addEventListener("input", function (e) {
+    state.textColor = e.target.value;
+    applyDesign();
+  });
+
+  /* Название и язык */
+
+  document.getElementById("c-name").addEventListener("input", function (e) {
+    document.querySelector(".sidebar__company").textContent = e.target.value ? "ООО \"" + e.target.value + "\"" : "ООО \"МСС\"";
+  });
+
+  document.getElementById("c-lang").addEventListener("change", function (e) {
+    document.querySelector(".phone__foot span").textContent = e.target.value + " ▾";
+  });
+
+  /* Маска телефона + сценарий авторизации */
+
+  function maskPhone(v) {
+    var d = digits(v).replace(/^[78]/, "");
+    if (!d) return "";
+    var out = "+7 (";
+    out += d.slice(0, 3);
+    if (d.length > 3) out += ") " + d.slice(3, 6);
+    if (d.length > 6) out += "-" + d.slice(6, 8);
+    if (d.length > 8) out += "-" + d.slice(8, 10);
+    return out;
   }
 
   previewPhone.addEventListener("input", function () {
-    previewBtn.disabled = digits(previewPhone.value).length < 10;
+    var m = maskPhone(previewPhone.value);
+    previewPhone.value = m;
+    previewBtn.disabled = digits(m).length < 10;
   });
 
   previewBtn.addEventListener("click", function () {
@@ -307,7 +348,6 @@
       previewPhone.readOnly = true;
       previewBtn.disabled = true;
       previewBtn.textContent = "Подключиться";
-      previewNote.textContent = "СМС с кодом отправлена (демо) — введите любые 4 цифры";
       previewCode.focus();
     } else {
       // шаг 2: код введён → гость авторизован, сбросить сценарий
@@ -316,9 +356,8 @@
       previewCode.value = "";
       previewPhone.readOnly = false;
       previewPhone.value = "";
-      previewBtn.textContent = "Получить код";
+      previewBtn.textContent = "Продолжить";
       previewBtn.disabled = true;
-      previewNote.textContent = NOTE_DEFAULT;
     }
   });
 
@@ -342,44 +381,40 @@
 
   /* Сброс / отмена / сохранение */
 
-  function resetDesign() {
-    state.title = DEFAULTS.title;
-    state.textColor = DEFAULTS.textColor;
-    state.textSize = DEFAULTS.textSize;
-    state.cardRgba = DEFAULTS.cardRgba;
-    state.dim = DEFAULTS.dim;
-    state.fieldsRgba = DEFAULTS.fieldsRgba;
-    state.bgImage = DEFAULTS.bgImage;
-    state.logo = DEFAULTS.logo;
-
-    document.getElementById("d-title").value = DEFAULTS.title;
-    document.getElementById("d-text-color").value = DEFAULTS.textColor;
-    document.getElementById("d-text-size").value = DEFAULTS.textSize;
-    document.getElementById("d-card-rgba").value = DEFAULTS.cardRgba;
-    document.getElementById("d-dim").value = DEFAULTS.dim;
-    document.getElementById("d-fields-rgba").value = DEFAULTS.fieldsRgba;
-    document.getElementById("bg-none").checked = true;
-    document.getElementById("d-logo-name").textContent = "Файл не выбран";
-    document.getElementById("d-bg-name").textContent = "Файл не выбран";
-    document.getElementById("d-logo-file").value = "";
-    document.getElementById("d-bg-file").value = "";
+  function syncControls() {
+    document.getElementById("c-name").value = DEFAULTS.name;
+    document.getElementById("c-logo-size").value = DEFAULTS.logoSize;
+    document.getElementById("c-corners").value = DEFAULTS.corners;
+    document.getElementById("c-frame-color").value = DEFAULTS.frameColor;
+    document.getElementById("c-in-bg").value = DEFAULTS.inputBg;
+    document.getElementById("c-in-text").value = DEFAULTS.inputText;
+    document.getElementById("c-btn-bg").value = DEFAULTS.btnBg;
+    document.getElementById("c-btn-text").value = DEFAULTS.btnText;
+    document.getElementById("c-text-color").value = DEFAULTS.textColor;
+    document.getElementById("c-frame-toggle").textContent = "🚫";
+    document.getElementById("c-bg-hide").textContent = "👁";
+    document.getElementById("c-logo-file").value = "";
+    document.getElementById("c-bg-file").value = "";
     Array.prototype.slice.call(gallery.children).forEach(function (c) {
       c.classList.remove("bg-gallery__item--active");
     });
-    syncBgMode();
-    applyDesign();
+  }
 
+  function resetDesign() {
+    resetState();
+    bgHidden = false;
+    syncControls();
+    applyDesign();
     // сбросить сценарий предпросмотра
     previewCode.hidden = true;
     previewCode.value = "";
     previewPhone.readOnly = false;
     previewPhone.value = "";
-    previewBtn.textContent = "Получить код";
+    previewBtn.textContent = "Продолжить";
     previewBtn.disabled = true;
-    previewNote.textContent = NOTE_DEFAULT;
+    document.querySelector(".sidebar__company").textContent = "ООО \"МСС\"";
   }
 
-  document.getElementById("d-reset").addEventListener("click", resetDesign);
   document.getElementById("d-cancel").addEventListener("click", resetDesign);
 
   document.getElementById("d-save").addEventListener("click", function () {
