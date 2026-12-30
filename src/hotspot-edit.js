@@ -194,6 +194,31 @@
     gallery.appendChild(item);
   });
 
+  /* Ужимание изображений перед сохранением: полноэкранные скриншоты
+     в несколько МБ не влезают в localStorage, поэтому фон ограничиваем
+     1600 px, логотип — 400 px. Прозрачность лого (PNG) сохраняется. */
+
+  function processImage(file, maxDim, keepFormat, cb) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        var w = Math.max(1, Math.round(img.width * scale));
+        var h = Math.max(1, Math.round(img.height * scale));
+        var canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        var mime = keepFormat && file.type === "image/png" ? "image/png" : "image/jpeg";
+        cb(canvas.toDataURL(mime, 0.85));
+      };
+      img.onerror = function () { cb(reader.result); };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
   /* Фон: скрыть / сбросить / загрузить файл */
 
   var bgHidden = false;
@@ -225,17 +250,15 @@
     var file = e.target.files && e.target.files[0];
     if (!file) return;
     toast("Фон загружен: " + file.name, 1800);
-    var reader = new FileReader();
-    reader.onload = function () {
-      state.bg = reader.result;
+    processImage(file, 1600, false, function (dataUrl) {
+      state.bg = dataUrl;
       bgHidden = false;
       document.getElementById("c-bg-hide").textContent = "👁";
       Array.prototype.slice.call(gallery.children).forEach(function (c) {
         c.classList.remove("bg-gallery__item--active");
       });
       applyDesign();
-    };
-    reader.readAsDataURL(file);
+    });
   });
 
   /* Логотип: загрузить / удалить / размер */
@@ -244,12 +267,10 @@
     var file = e.target.files && e.target.files[0];
     if (!file) return;
     toast("Логотип загружен: " + file.name, 1800);
-    var reader = new FileReader();
-    reader.onload = function () {
-      state.logo = reader.result;
+    processImage(file, 400, true, function (dataUrl) {
+      state.logo = dataUrl;
       applyDesign();
-    };
-    reader.readAsDataURL(file);
+    });
   });
 
   document.getElementById("c-logo-del").addEventListener("click", function () {
