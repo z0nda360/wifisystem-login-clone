@@ -14,9 +14,13 @@
   var modalText = document.querySelector("#demo-modal .modal__text");
   var lastFocused = null;
 
+  var INFO_ICON =
+    '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="7.2" y="7" width="1.6" height="4.4" rx="0.8" fill="#fff"/><circle cx="8" cy="4.6" r="1.1" fill="#fff"/></svg>';
+
   function showAlert(kind, message) {
     alertBox.className = "alert alert--" + kind;
-    alertBox.textContent = message;
+    alertBox.innerHTML = INFO_ICON + "<span></span>";
+    alertBox.querySelector("span").textContent = message;
     alertBox.hidden = false;
   }
 
@@ -91,13 +95,19 @@
     submitBtn.textContent = "Проверка…";
 
     // Имитация запроса: через 900 мс показываем демо-ответ.
+    // Демо-доступ: demo@wifisystem.ru / demo1234 — остальные пары дают
+    // ошибку «Неверные Email или пароль», как на оригинальной странице.
     setTimeout(function () {
       submitBtn.disabled = false;
       submitBtn.textContent = "Войти";
-      showAlert(
-        "info",
-        "Демо-режим: серверная часть не подключена, вход не выполняется. Введённые данные никуда не отправлялись."
-      );
+      var isDemo =
+        email.value.trim().toLowerCase() === "demo@wifisystem.ru" &&
+        password.value === "demo1234";
+      if (isDemo) {
+        showAlert("success", "Вход выполнен (демо-режим). Перенаправление…");
+      } else {
+        showAlert("error", "Неверные Email или пароль");
+      }
       form.reset();
       document.getElementById("rememberme").checked = true;
     }, 900);

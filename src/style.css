@@ -270,16 +270,35 @@ body {
   text-align: center;
 }
 
+/* Как в оригинале: alert-info с белым полужирным текстом, по центру */
 .alert--error {
-  color: #842029;
-  background: #f8d7da;
-  border: 1px solid #f5c2c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #fff;
+  font-weight: 500;
+  background: var(--accent);
+  border: 0;
+  box-shadow: 0 4px 10px rgba(64, 173, 244, 0.35);
 }
 
 .alert--info {
   color: #055160;
   background: #cff4fc;
   border: 1px solid #b6effb;
+}
+
+.alert--success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #fff;
+  font-weight: 500;
+  background: #28c76f;
+  border: 0;
+  box-shadow: 0 4px 10px rgba(40, 199, 111, 0.35);
 }
 
 /* ---------- Демо-плашка ---------- */
