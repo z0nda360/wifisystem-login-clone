@@ -30,6 +30,7 @@
 
   function renderAuths() {
     var body = document.getElementById("auths-body");
+    if (!body) return;
     body.innerHTML = AUTHS.map(function (row) {
       return (
         "<tr><td>" + row[0] + "</td><td>" + row[1] + "</td><td>" + row[2] + "</td><td>" + row[3] + "</td></tr>"
@@ -42,6 +43,7 @@
   var svg = document.getElementById("chart-svg");
 
   function renderChart(tabName) {
+    if (!svg) return;
     var cfg = TABS[tabName] || TABS["Авторизации"];
     var w = 800;
     var h = 260;
@@ -104,7 +106,8 @@
 
   /* ---------- Кнопка «Обновить» ---------- */
 
-  document.getElementById("refresh").addEventListener("click", function () {
+  var refreshBtn = document.getElementById("refresh");
+  if (refreshBtn) refreshBtn.addEventListener("click", function () {
     var now = new Date();
     var time = ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2);
     document.getElementById("updated-at").textContent = "сегодня в " + time;
